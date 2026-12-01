@@ -1,0 +1,54 @@
+---
+title: Year on year
+description: Loans disbursed in each of the last three financial years — pace through the year and growth per product.
+---
+
+**Year on year** compares lending across the last three **financial years**
+for the office and currency you pick (the same controls as on the
+[Dashboard](/help/dashboard)). It counts loans **disbursed** — new lending —
+not the outstanding book; for the book, see
+[Portfolio health](/help/portfolio-health).
+
+## Financial year
+
+Years follow your organisation's financial year from Fineract's global
+configuration **financial-year-beginning-month**. With January the years are
+calendar years (**2026**); with any other month a year spans two calendar
+years (**2025/26** for July 2025 to June 2026). If the setting is off, or your
+role cannot read configurations, January is used.
+
+The current year runs to today's date (the business date when that feature is
+on), so it is always **to date**.
+
+## Disbursement pace
+
+One line per year, adding up disbursements month by month from the start of
+the financial year. This year's line stops at the current month; earlier
+years run to their full-year total.
+
+- **Amount / Loans** switches between money disbursed and number of loans.
+- The headline is this year to date, with the change on **the same point last
+  year** — last year from its start to the same day — so a part-way month is
+  never compared with a full one.
+- Under it, last year's same-point figure and how last year finished.
+
+A line above last year's means lending is ahead of last year's pace.
+
+## Products by year
+
+Every product disbursed in the three years, with the amount and number of
+loans in each year and a **Total** row.
+
+- **vs same point** compares the product's disbursements this year to date with
+  last year up to the same day. **New** means it disbursed nothing in that span
+  last year.
+- On narrow screens the oldest year is hidden first.
+
+## Report and access
+
+The page reads the same **Bankayo Loan Product Uptake** report as the uptake
+card on [Portfolio health](/help/portfolio-health#installing-the-uptake-report).
+If it is not installed, a user who can **create reports** sees **Install
+report**; others see a note to ask an administrator. Roles need **Read Bankayo
+Loan Product Uptake** (or read access to everything) to see the page's
+figures.
