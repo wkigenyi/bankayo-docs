@@ -19,6 +19,44 @@ permitted. The address bar keeps `?office=` and `?currency=`.
 - **Days past due** — non-overlapping bands (1–30, 31–60, 61–90, over 90) using
   the same overdue-since date against the business date when that feature is on.
 - **Product mix** — outstanding on active loans, grouped by product.
+- **Loan product uptake** — new loans **disbursed** per product, month by
+  month. This is lending activity, not the book: a loan disbursed and repaid
+  within the period still counts. See [Loan product uptake](#loan-product-uptake).
 
 Amounts use the selected currency code. The page is hidden if your role
 cannot read loans.
+
+## Loan product uptake
+
+The uptake card stacks each month's disbursements by product (the five
+largest products in their own shades, the rest hatched as **Other
+products**), with a table of every product below it.
+
+- **Amount / Loans** switches the chart between money disbursed and number
+  of loans.
+- **3M / 6M / 12M** is a trailing window ending on today's date (the business
+  date when that feature is on). The current month is counted **to date**.
+- **Avg loan** is amount disbursed divided by loans, so it shows whether a
+  product is growing by more loans or by bigger ones.
+- **vs last year** compares each product with the **same months a year
+  earlier, cut off on the same day**, so a part-way month is never compared
+  with a full one and seasonal months line up. **New** means the product
+  disbursed nothing in those months last year.
+
+Amounts are the principal disbursed, in the selected currency, for loans whose
+client (or group, for group loans) belongs to the selected office or any
+office under it. Disbursals that were undone are left out.
+
+### Installing the uptake report
+
+Fineract has no standard report that totals disbursements by product and
+month, so the card reads a small report named **Bankayo Loan Product
+Uptake**. It is installed once per organisation:
+
+- A user with permission to **create reports** sees **Install report** on the
+  card; one click adds it to Fineract's report catalogue.
+- Everyone else sees a note to ask an administrator.
+
+Running the report needs **Read Bankayo Loan Product Uptake** (or a role with
+read access to everything). Grant it to roles that should see the card in
+**[Roles](/help/roles)**; without it the card is hidden.
