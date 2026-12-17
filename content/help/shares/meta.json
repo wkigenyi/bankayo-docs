@@ -1,4 +1,4 @@
 {
   "title": "Shares",
-  "pages": ["index", "import"]
+  "pages": ["index", "import", "pending-approvals"]
 }

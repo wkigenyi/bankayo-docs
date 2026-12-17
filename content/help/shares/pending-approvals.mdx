@@ -1,0 +1,41 @@
+---
+title: Share purchase requests
+description: Approve or reject additional share purchases waiting on active accounts.
+---
+
+Open **Share purchase requests** from the sidebar (next to
+[Checker Inbox](/help/checker-inbox)) when your role can approve or reject
+additional shares. Fineract has no `READ_SHAREACCOUNT` permission — listing
+accounts is authenticated-user only — so Bankayo shows this queue only to
+people who can act on the purchases.
+
+This is **not** the maker-checker inbox. Maker-checker is queued *commands*
+(`CREATE`, `UPDATE`, …). These rows are **additional share purchases** on
+already-active accounts (`purchasedShares` with status Applied / pending
+approval). Approve and reject use `approveadditionalshares` /
+`rejectadditionalshares` on the share account.
+
+The list is a DataGrid: search by client, account, or product; filter by
+purchase date; export CSV or Excel. Open a row for the request details, then
+approve or reject, or jump to the [share account](/help/shares) or the
+client. The same approve/reject commands are on the account **Transactions**
+list.
+
+The pending count is the number of **share accounts** that still have
+purchases waiting — one account can hold more than one request. That count
+appears as a sidebar badge, a dashboard tile, and a warning banner on other
+screens until you open this queue. It refreshes about once a minute.
+
+Fineract’s share-account list only includes **active** accounts and has no
+dedicated “pending purchases” API. Bankayo pages that list, skips accounts
+with no pending shares, then loads each remaining account to collect the
+request rows.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Menu item missing | You need `APPROVEADDITIONALSHARES_SHAREACCOUNT` or `REJECTADDITIONALSHARES_SHAREACCOUNT`. |
+| Empty queue while a purchase is pending | The account must be **active**. Submitted applications that are not yet activated are not additional purchases — approve the account itself from the share workspace. |
+| "This purchase has already been approved or rejected" | Someone else decided it first, or it was decided in another tab. Nothing was changed or charged again. Choose **Close**; the list behind the message is already up to date. |
+| Banner count differs from the table | The badge counts accounts with pending shares; the table lists each purchase request. |
