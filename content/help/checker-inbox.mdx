@@ -1,0 +1,45 @@
+---
+title: Checker Inbox & Tasks
+description: Review queued maker-checker commands and approve or reject them with the proposed change in view.
+---
+
+Open **Checker Inbox & Tasks** from the sidebar (or press **Ctrl+K** and type
+"checker"). You need a checker permission (`*_CHECKER` or
+**CHECKER_SUPER_USER**). This queue is **not** [share purchase
+requests](/help/shares/pending-approvals) — those are additional share
+purchases on active accounts.
+
+Which commands wait here is set institution-wide on
+[Maker-checker](/help/system/maker-checker). When the queue is not empty, a
+count badge appears on the inbox and a warning banner stays on other screens
+until you open it.
+
+## What you review
+
+Each row is a command a maker submitted. Open a row to see:
+
+- Who made it, when, office, and status
+- For a **savings account** command, the live account number and product
+  (account name), client, and **available balance** — so you can judge a
+  withdrawal against funds on the account without leaving the inbox
+- The **proposed change** — fields from the command payload (name, amount,
+  dates, and the rest), with Fineract’s `locale` and `dateFormat` envelope
+  omitted
+- Links to the client, loan, savings, share account, group, or center when
+  Fineract included those identifiers
+- **Technical payload** — the raw JSON, collapsed unless you need it
+
+The list itself shows a short line under the entity (client name, account
+number, or a headline from the payload) so you can scan before opening a row.
+
+Approve or reject from the sidebar after you have read the change, or select
+rows for bulk actions. Makers can **Delete** their own queued commands to
+withdraw them. Export the filtered list as CSV or Excel.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Empty inbox | Nothing is waiting with the current filters — clear filters, or no command is flagged for a checker. |
+| No proposed change | Fineract did not return `commandAsJson` for that entry. Use **Technical payload** if present, or open the related client/loan. |
+| Menu item missing | Your role needs a `*_CHECKER` permission or **CHECKER_SUPER_USER**. |
