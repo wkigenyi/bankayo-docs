@@ -4,6 +4,7 @@
     "fineract",
     "signing-in",
     "navigation",
+    "checker-inbox",
     "dashboard",
     "users",
     "roles",
