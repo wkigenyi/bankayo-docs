@@ -29,11 +29,30 @@ parentheses for negatives.
 Rows are grouped as **Assets**, **Liability**, and **Equity**, with a section
 total for each.
 
-**Retained Earnings** (code `3XXX`) is a **presentation plug** so Assets minus
-Liabilities minus Equity closes. It is not a general-ledger posting and does
-not change the books. A note under the table repeats that.
+Two Equity rows are worked out from **Income Statement Table**, for the same
+office and date. They are not ledger accounts and do not change the books:
+
+- **Retained Earnings** — income minus expenses for earlier years that has not
+  been closed to equity.
+- **Surplus / (Deficit) this year** — income minus expenses from 1 January to
+  the statement date.
+
+**Total Liabilities and Equity** should equal **Total Assets**.
+
+## If the sheet does not balance
+
+A red warning appears above the table, and an **Out of balance** row at the
+bottom shows the difference for each date. Check the journal entries for that
+office before you rely on the statement.
+
+If the income statement report is missing or cannot be read, Retained Earnings
+is only the figure that makes the page balance. The note under the table says
+so. In that case the page does not prove that the ledger balances.
+
+## PDF
 
 **Download PDF** re-runs the report with the same parameters and prints the
-same columns, including the retained-earnings footnote.
+same rows and columns, including the footnote.
 
-Trial Balance stays on the generic catalog runner. It has no dedicated screen.
+For debit and credit totals by account, run the
+[trial balance](/help/reports#trial-balance).
