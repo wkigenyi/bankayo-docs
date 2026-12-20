@@ -46,6 +46,21 @@ table shows a loading skeleton. Rows then page in the grid (25 by default).
   is a real workbook. Both keep the values the banking service returned, not
   the on-screen date or decimal formatting.
 
+## Trial balance
+
+**Trial Balance Table** has one more field, **Show**:
+
+- **Balances as at a date** (the usual choice) — every entry up to that date.
+  Income and expense accounts run since they were last closed.
+- **Postings between two dates** — only what was posted in that period,
+  starting at 1 January unless you change it. These are not closing balances.
+
+The **Total** row adds every account, not just the page you are on, and is
+included in the export. If debits and credits differ, a warning shows the
+difference.
+
+## Reports you cannot run
+
 A report you can see in the catalog may still refuse to run if your role does
 not include that report. The banking service’s reason is shown.
 
