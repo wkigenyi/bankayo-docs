@@ -83,6 +83,24 @@ Typical work from the loan header:
 From a [client’s Loans section](/help/clients#client-details), clicking a row
 opens this same loan workspace.
 
+## Standing instructions
+
+A standing instruction repays the loan from savings automatically. What the
+loan's **Overview** shows depends on where the loan is:
+
+- **Not yet approved or disbursed** — **Standing instruction at disbursement**
+  is **Yes** or **No**: whether that option was selected on the application.
+  With **Yes**, Fineract creates the instruction when the loan is disbursed.
+- **Active** — the instructions that pay this loan, with their status, source
+  account, and amount. Click one to view or edit it. If there is none,
+  **Create standing instruction** opens the wizard filled in to pay what is due
+  from the linked savings account; check it and save, and you return to the loan.
+
+You need **READ_STANDINGINSTRUCTION** to see the instructions and
+**CREATE_STANDINGINSTRUCTION** to add one. A loan made to a group itself, not to
+a client, cannot have a standing instruction. See
+[Standing instructions](/help/standing-instructions).
+
 ## Editing the repayment schedule
 
 **Edit repayment schedule** is for a loan that is still pending approval, on a
